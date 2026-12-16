@@ -24,16 +24,16 @@ rules:
   resources: ["deployments"]
   verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
 --- 
-# role for trainee
+# role for lead
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   namespace: roboshop
   name: roboshop-lead
 rules:
-- apiGroups: [""] # "" indicates the core API group
-  resources: [""] # nouns
-  verbs: [""] #"actions"
+- apiGroups: ["*"] # "" indicates the core API group
+  resources: ["*"] # nouns
+  verbs: ["*"] #"actions"
 
 ---  
 apiVersion: rbac.authorization.k8s.io/v1
