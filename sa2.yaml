@@ -1,0 +1,30 @@
+apiVersion: v1 
+kind: Pod 
+metadata: 
+  name: sa-demo 
+  namespace: roboshop
+  labels: 
+    purpose: sa-secret 
+spec: 
+  volumes: 
+  - name: mysql-secret
+    emptyDir: {}
+  serviceAccount: roboshop-mysql-secret-readers
+  containers: 
+  - name: nginx 
+    image: nginx 
+    volumesMounts: 
+    - name: mysql-secret
+      mountPath: /tmp
+  initContainers: 
+  - name: aws-cli 
+    image:  amazon/aws-cli 
+    volumeMounts: 
+    - name: mysql-secret
+      mountPath: /tmp
+    command: 
+    - sh 
+    - -c 
+    - | 
+       aws secretsmanager get-secret-value --secret-id roboshop/mysql/password --query SecretString --output text | jq -r ".MYSQL_ROOT_PASSWORD" > /tmp/mysql_root_password.text 
+       
