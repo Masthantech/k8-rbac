@@ -15,7 +15,7 @@ spec:
     image: nginx 
     volumeMounts: 
     - name: mysql-secret 
-      path: /tmp
+      mountPath: /tmp
   initContainers: 
   - name: aws-cli 
     image: amazon/aws-cli  
@@ -26,4 +26,4 @@ spec:
       aws secretsmanager get-secret-value --secret-id roboshop/mysql/password --query SecretString --output text | jq -r ".MYSQL_ROOT_PASSWORD" > /tmp/mysql_secret_password.txt
     volumeMounts: 
     - name: mysql-secret 
-      path: /tmp
+      mountPath: /tmp
