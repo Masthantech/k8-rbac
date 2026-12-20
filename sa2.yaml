@@ -6,25 +6,24 @@ metadata:
   labels: 
     purpose: sa-secret 
 spec: 
-  volumes: 
-  - name: mysql-secret
-    emptyDir: {}
   serviceAccount: roboshop-mysql-secret-readers
+  volumes: 
+  - name: mysql-secret 
+    emptyDir: {}
   containers: 
   - name: nginx 
     image: nginx 
     volumeMounts: 
-    - name: mysql-secret
-      mountPath: /tmp
+    - name: mysql-secret 
+      path: /tmp
   initContainers: 
   - name: aws-cli 
-    image:  amazon/aws-cli 
-    volumeMounts: 
-    - name: mysql-secret
-      mountPath: /tmp
+    image: amazon/aws-cli  
     command: 
     - sh 
     - -c 
     - | 
-       aws secretsmanager get-secret-value --secret-id roboshop/mysql/password --query SecretString --output text | jq -r ".MYSQL_ROOT_PASSWORD" > /tmp/mysql_root_password.text 
-       
+      aws secretsmanager get-secret-value --secret-id roboshop/mysql/password --query SecretString --output text | jq -r ".MYSQL_ROOT_PASSWORD" > /tmp/mysql_secret_password.txt
+    volumeMounts: 
+    - name: mysql-secret 
+      path: /tmp
